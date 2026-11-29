@@ -176,6 +176,19 @@ io.open(vorlage, "w", encoding="utf-8", newline="").write(v.replace("\n", nl))
 hub = os.path.join(W, "news", "index.html")
 h = io.open(hub, encoding="utf-8", newline="").read()
 h2 = h.replace('href="/news/article/?id=${featured.id}"', 'href="/news/${featured.id}/"').replace('href="/news/article/?id=${a.id}"', 'href="/news/${a.id}/"')
+# 29.11.2026 (SEO-Technik-Check/linkgate R1: 9 Artikel verwaist): Die Liste entsteht im Hub nur per JS. Statische Liste
+# aller Artikel als Startinhalt von #articles-container (renderArticles ersetzt sie wie bisher); Crawler ohne JS sehen die Links.
+_liste = "".join('<li><a href="/news/%s/">%s</a></li>' % (x["id"], H.escape(x["title"])) for x in sorted(artikel, key=lambda x: x["date"], reverse=True))
+_statisch = '<!--statisch--><ul class="articles-statisch" style="margin:0;padding:0 0 0 1.1rem;line-height:1.9">%s</ul><!--/statisch-->' % _liste
+_lade = '''<div class="state-loading">
+      <div class="spinner"></div>
+      <p>Artikel werden geladen…</p>
+    </div>'''
+if "<!--statisch-->" in h2:
+    h2 = re.sub(r"<!--statisch-->.*?<!--/statisch-->", lambda m: _statisch, h2, count=1, flags=re.S)
+else:
+    assert h2.count(_lade) == 1, "Ladeblock im Hub nicht gefunden"
+    h2 = h2.replace(_lade, _statisch, 1)
 io.open(hub, "w", encoding="utf-8", newline="").write(h2)
 print("Hub-Links geaendert:", h != h2)
 sm = os.path.join(W, "sitemap.xml")
