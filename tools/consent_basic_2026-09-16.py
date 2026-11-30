@@ -74,7 +74,7 @@ for d, dirs, fs in os.walk(VF):
         t = lese(rel); alt = t
         t = t.replace(KOPF_ALT, "")
         t = t.replace(KOMM_ALT, KOMM_NEU)
-        t = t.replace('src="/assets/js/vf-messung.js?v=1"', 'src="/assets/js/vf-messung.js?v=%s"' % V)
+        t = t.replace('src="/assets/js/vf-messung.js?v=20261130"', 'src="/assets/js/vf-messung.js?v=%s"' % V)
         if t != alt: schreibe(rel, t); n += 1
 print("Seiten:", n)
 

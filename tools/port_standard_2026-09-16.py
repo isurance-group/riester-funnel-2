@@ -258,7 +258,7 @@ MESSUNG_JS = r"""/* VersicherungsFuchs — Ereignis-Schicht der Messung (16.09.2
   };
 })();
 """
-MESSUNG_TAG = '<script defer src="/assets/js/vf-messung.js?v=1"></script>'
+MESSUNG_TAG = '<script defer src="/assets/js/vf-messung.js?v=20261130"></script>'
 
 
 def messung_js():

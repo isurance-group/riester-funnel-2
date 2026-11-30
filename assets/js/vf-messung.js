@@ -81,12 +81,25 @@
      /riester-check/result/ geht nach dem Lead ein zweiter /api/lead-Aufruf fuer das Upgrade raus - kein zweiter Lead).
      Ohne Einwilligung wird nichts gemerkt und nichts nachgesendet. Aufruf aus dem fetch-Wrapper der 7 Lead-Seiten. */
   window.vfAdsConversion = function () {
+    /* 30.11.2026 (Lead-Kette): Testanfragen (?testlead=1) loesen keine Conversion aus */
+    if (/[?&]testlead=1(&|$)/.test(location.search) && !window.__convProbe) return;
     if (!ok || convGesendet) return;
     convGesendet = true;
+    /* 30.11.2026: einheitliches GA4-Ereignis wie CS/B/IG/MH/Regional, nur nach Server-Erfolg (Aufruf aus dem fetch-Wrapper) */
+    try { window.gtag('event', 'formular_absenden', { formular: (location.pathname.split('/')[1] || 'start').slice(0, 40) }); } catch (e) {}
     /* 14.11.2026: transaction_id je Lead (Google dedupliziert Wiederholungen derselben Uebermittlung) */
     window.gtag('event', 'conversion', { send_to: AW + '/B3c6CLqJ_NgcEPDpiocD', value: 1.0, currency: 'EUR', transaction_id: 'vf-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 8) });
   };
 
+  /* 30.11.2026 (Lead-Kette): Fehlercodes der Lead-Uebermittlung (/api/lead) zaehlen - zentral statt in 7 Seiten */
+  (function () {
+    var orig = window.fetch; if (typeof orig !== 'function' || window.__vfFehlerHooked) return; window.__vfFehlerHooked = true;
+    window.fetch = function () {
+      var u = arguments[0], pfad = (typeof u === 'string' ? u : (u && u.url) || ''), p = orig.apply(this, arguments);
+      if (pfad.indexOf('/api/lead') !== -1) p.then(function (r) { if (r && !r.ok) window.vfEvent('formular_fehler', { formular: (location.pathname.split('/')[1] || 'start').slice(0, 40), code: String(r.status) }); }, function () { window.vfEvent('formular_fehler', { formular: (location.pathname.split('/')[1] || 'start').slice(0, 40), code: 'netz' }); });
+      return p;
+    };
+  })();
   window.addEventListener('vf-consent', an);
   window.addEventListener('vf-consent-widerruf', ab);
   if (einwilligung()) an(); else { aus(true); verwerfeEreignisse(); }
