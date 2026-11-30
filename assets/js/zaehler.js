@@ -9,7 +9,9 @@
   var p = location.pathname.toLowerCase().replace(/\/index\.html$/, "/").replace(/\.html$/, "");
   if (!/^\/[a-z0-9\/-]{0,120}$/.test(p)) return;
   var w = innerWidth, g = w < 768 ? "mobil" : w < 1100 ? "tablet" : "desktop";
-  function senden(e, v) { try { nav.sendBeacon(EP, JSON.stringify({ pfad: p, ereignis: e, wert: v || "", geraet: g })); } catch (x) {} }
+  /* 30.11.2026 (wie Regionalmarken): Ads-Herkunft nur als ja/nein, nie der Wert, keine Speicherung */
+  var q = location.search, cpc = /[?&]utm_medium=cpc(&|$)/i.test(q) ? 1 : 0, kid = /[?&](gclid|gbraid|wbraid)=/i.test(q) ? 1 : 0;
+  function senden(e, v) { try { nav.sendBeacon(EP, JSON.stringify({ pfad: p, ereignis: e, wert: v || "", geraet: g, cpc: cpc, gclid: kid })); } catch (x) {} }
   var FELD = [["vorname", /vorname|first/], ["nachname", /nachname|last|familienname/], ["email", /mail/], ["telefon", /tel|phone|mobil/],
     ["plz", /plz|zip|postal/], ["sparte", /sparte|branche|produkt/], ["einwilligung", /einwillig|consent|datenschutz|privacy/], ["nachricht", /nachricht|message|anliegen/]];
   function feldName(el) {
@@ -34,6 +36,9 @@
     var f = feldName(t); if (f) letztes = f;
   });
   addEventListener("submit", function () { abgesendet = true; }, true);
+  /* 30.11.2026: welches Feld blockiert das Absenden (Browser-/Plausi-Pruefung)? einmal je Feld und Seite */
+  var blockiert = {};
+  addEventListener("invalid", function (e) { var t = e.target; if (!t || !t.form) return; var f = feldName(t) || (t.type === "checkbox" ? "einwilligung" : "sonstig"); if (blockiert[f]) return; blockiert[f] = 1; senden("plausi_block", f); }, true);
   function gehen() {
     if (weg) return; weg = true;
     if (start && !abgesendet) senden("feld_abbruch", letztes);
