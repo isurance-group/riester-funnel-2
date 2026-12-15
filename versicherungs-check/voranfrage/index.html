@@ -45,7 +45,7 @@
 <script>window.VF_KEINE_MESSUNG=true;window.gtag=function(){};window.vfEvent=function(){};window.vfAdsConversion=function(){};</script>
 <link rel="stylesheet" href="/assets/css/cookie-notice.css?v=20261122b">
 <script defer src="/assets/js/cookie-notice.js?v=20261122b"></script><script defer src="/assets/js/zaehler.js?v=20261130"></script><script defer src="/assets/js/conv-probe.js?v=20261113"></script><script defer src="/assets/js/anfrage-hinweis.js?v=20261113" data-config="/assets/js/anfrage-hinweis.json?v=20261113" data-banner=".vf-cn" data-banner-klasse="is-visible" data-bg="#1b1b1f" data-fg="#ffffff" data-akzent="#f97316" data-akzent-fg="#1b1b1f"></script>
-<script defer src="/assets/js/vf-herkunft.js?v=20261122c"></script>
+<script defer src="/assets/js/vf-herkunft.js?v=20261215a"></script>
 <style id="vf-a11y">/* 11.10.2026 Audit WCAG 2.4.1: Skip-Link, Kopf-Landmarke klebt wie zuvor die Navigation */
 .vf-skip{position:absolute;left:12px;top:-200px;z-index:10001;padding:12px 18px;border-radius:10px;background:#f97316;color:#0a0a0f;font:700 15px/1.2 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;text-decoration:none}.vf-skip:focus{top:12px;outline:3px solid #f2f2f2;outline-offset:2px}
 header.vf-kopf{position:sticky;top:0;z-index:100}
@@ -145,6 +145,9 @@ header.vf-kopf{position:sticky;top:0;z-index:100}
   var REQUEST_ID = (window.crypto&&crypto.randomUUID)?crypto.randomUUID():('xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g,function(c){var r=Math.random()*16|0,v=c==='x'?r:(r&0x3|0x8);return v.toString(16);}));
   var API='https://api.versicherungs-fuchs.online';
   var extra=function(){return window.vfExtra?window.vfExtra():{};};
+  // Art. 9: Schritt 1 (ohne Haken c2) sendet nichts aus Gesundheitsangaben: Antworten ohne Gesundheitsfelder, ohne zielbild (Wert 'voranfrage' = Vorerkrankung), Ampel aus genau diesen Antworten
+  var ans1=window.vfOhneGesundheit(checkAns); delete ans1.zielbild;
+  var ampel1=check?check.score(ans1).ampel:null;
 
   // ---- SCHRITT 1: Kontakt -> Lead sofort an die zentrale Bridge (auch wenn Schritt 2 abgebrochen wird) ----
   var cf=document.getElementById('cform');
@@ -160,8 +163,8 @@ header.vf-kopf{position:sticky;top:0;z-index:100}
     if(!document.getElementById('c1').checked){ msg.innerHTML='<span style="color:#ffb4a8">Bitte bestätigen Sie die Einwilligung.</span>'; return; }
     btn.disabled=true; btn.querySelector('span').textContent='Wird gesendet …';
     fetch(API+'/api/lead',{method:'POST',headers:{'Content-Type':'application/json'},
-      body:JSON.stringify({name:name,email:email,answers:window.vfOhneGesundheit(checkAns),   // Art. 9: Gesundheit erst in Schritt 2 mit Einwilligung c2
-        source:(check&&check.leadSource||type),ampel_status:checkErg?checkErg.ampel:null,
+      body:JSON.stringify({name:name,email:email,answers:ans1,   // Art. 9: Gesundheit erst in Schritt 2 mit Einwilligung c2
+        source:(check&&check.leadSource||type),ampel_status:ampel1,
         phone:(cf.tel.value||'').trim(),
         extra:Object.assign({tel:(cf.tel.value||'').trim(),request_id:REQUEST_ID}, extra())})})   // 13.10.2026: ohne vfHerkunft (keine Klick-ID/Werbe-Einwilligung -> kein Ads-Upload aus dem Gesundheitsweg)
     .then(function(r){ if(!r.ok) throw new Error('status '+r.status); return r.json().catch(function(){return{};});}).then(function(){
