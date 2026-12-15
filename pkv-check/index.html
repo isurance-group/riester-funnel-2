@@ -606,7 +606,8 @@ function showResult() {
     + '<div class="submit-ok" id="submit-ok">✓ Danke! Ihre Anfrage ist bei uns angekommen.</div>'
     + '</div>';
 
-  S.tier = tier;
+  // Art. 9: die gesendete Ampel darf nicht von der Vorerkrankungs-Antwort abhaengen (angezeigtes Ergebnis bleibt unveraendert)
+  var ohne = score - (S.voe === 'ja' ? 2 : 0); S.tier = ohne >= 6 ? 'high' : ohne >= 3 ? 'medium' : 'low';
   document.getElementById('result-box').innerHTML = html;
   // Plausi-Pruefung vor dem eigenen Submit-Handler anhaengen (Formular entsteht erst hier per innerHTML).
   var leadForm = document.getElementById('pkv-lead-form');
