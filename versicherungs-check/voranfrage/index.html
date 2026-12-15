@@ -28,6 +28,8 @@
     .gdetail.show{display:block}
     .consent{display:flex;gap:10px;align-items:flex-start;margin-top:14px;font-size:.88rem;color:var(--txt2,#8888a0)}
     .consent input{width:auto;margin-top:3px}
+    .consent.art9 label{min-height:44px;padding:4px 0;cursor:pointer;line-height:1.5}
+    .consent.art9 input{flex:0 0 24px;width:24px;height:24px;margin:4px 0 0}
     .hp{position:absolute;left:-9999px}
     .foot{font-size:.8rem;color:var(--txt2,#8888a0);margin-top:18px;line-height:1.6}
     .trust{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:.82rem;color:var(--txt2,#8888a0);margin:6px 0 2px}
@@ -80,7 +82,9 @@ header.vf-kopf{position:sticky;top:0;z-index:100}
         <div><label class="fl" for="c-tel">Telefon (für Rückfragen)</label><input type="tel" id="c-tel" name="tel" autocomplete="tel" required data-plausi="telefon"></div>
       </div>
       <label class="fl" for="c-email">E-Mail</label><input type="email" id="c-email" name="email" autocomplete="email" required data-plausi="email">
-      <div class="consent"><input type="checkbox" id="c1"><label for="c1">Ich willige ein, dass VersicherungsFuchs (iSurance Group) meine Angaben verarbeitet und mich zu meiner Anfrage kontaktiert. <a href="/datenschutz" style="color:var(--acc)">Datenschutz</a>.</label></div>
+      <div class="consent"><input type="checkbox" id="c1"><label for="c1">Ich willige ein, dass VersicherungsFuchs (iSurance Group) meine Angaben verarbeitet und mich zu meiner Anfrage kontaktiert. Gesendet werden Name, E-Mail, Telefon, meine Check-Antworten ohne Gesundheitsangaben, die daraus berechnete Ampel sowie Angaben zur Herkunft meines Besuchs (Kampagnen- und Seitenangaben). <a href="/datenschutz" style="color:var(--acc)">Datenschutz</a>.</label></div>
+      <!-- ENTWURF 15.12.2026 (Variante A): optionaler Art.-9-Haken in Schritt 1, Wortlaut vom Anwalt pruefen lassen. Fassung = extra.art9_text_version (vf-voranfrage-s1-v1-entwurf-20261215). -->
+      <div class="consent art9"><input type="checkbox" id="c1b" autocomplete="off"><label for="c1b"><strong>Optional, Gesundheitsdaten (Art. 9 DSGVO):</strong> Ich willige ausdrücklich ein, dass die Ampel aus meinem Check mit meinen Gesundheitsangaben berechnet und zusammen mit meiner Anfrage gesendet wird. Dabei wird auch meine Auswahl zum Anliegen mitgesendet (z. B. „Ich habe eine Vorerkrankung“). Daraus kann auf meine Gesundheitsangaben geschlossen werden. Die Einwilligung ist freiwillig; ohne Haken wird die Ampel ohne Gesundheitsangaben berechnet. Widerruf jederzeit mit Wirkung für die Zukunft per E-Mail an <a href="mailto:info@isurance-group.de" style="color:var(--acc)">info@isurance-group.de</a>.</label></div>
       <div id="cmsg" style="margin-top:10px"></div>
       <button class="btn-primary btn-lg" id="cbtn" type="submit" style="margin-top:14px;width:100%"><span>Kostenlose Einschätzung anfordern</span></button>
       <p class="sub" style="margin:10px 0 0;text-align:center">Optional geht es danach weiter mit einer anonymen Voranfrage bei den Versicherern.</p>
@@ -161,12 +165,16 @@ header.vf-kopf{position:sticky;top:0;z-index:100}
     if(!name){ msg.innerHTML='<span style="color:#ffb4a8">Bitte geben Sie Ihren Namen an.</span>'; return; }
     if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){ msg.innerHTML='<span style="color:#ffb4a8">Bitte geben Sie eine gültige E-Mail an.</span>'; cf.email.focus(); return; }
     if(!document.getElementById('c1').checked){ msg.innerHTML='<span style="color:#ffb4a8">Bitte bestätigen Sie die Einwilligung.</span>'; return; }
+    // Variante A: nur mit Haken c1b gehen zielbild (Original) und die Ampel mit Gesundheit mit; Gesundheits-, Rauch- und Zahnfelder bleiben immer draussen
+    var art9=document.getElementById('c1b').checked;
+    var ansSend=art9&&checkAns.zielbild!==undefined?Object.assign({},ans1,{zielbild:checkAns.zielbild}):ans1;
+    var ampelSend=art9?(checkErg?checkErg.ampel:null):ampel1;
     btn.disabled=true; btn.querySelector('span').textContent='Wird gesendet …';
     fetch(API+'/api/lead',{method:'POST',headers:{'Content-Type':'application/json'},
-      body:JSON.stringify({name:name,email:email,answers:ans1,   // Art. 9: Gesundheit erst in Schritt 2 mit Einwilligung c2
-        source:(check&&check.leadSource||type),ampel_status:ampel1,
+      body:JSON.stringify({name:name,email:email,answers:ansSend,   // Art. 9: Gesundheit erst in Schritt 2 mit Einwilligung c2
+        source:(check&&check.leadSource||type),ampel_status:ampelSend,
         phone:(cf.tel.value||'').trim(),
-        extra:Object.assign({tel:(cf.tel.value||'').trim(),request_id:REQUEST_ID}, extra())})})   // 13.10.2026: ohne vfHerkunft (keine Klick-ID/Werbe-Einwilligung -> kein Ads-Upload aus dem Gesundheitsweg)
+        extra:Object.assign({tel:(cf.tel.value||'').trim(),request_id:REQUEST_ID,art9_einwilligung:art9,art9_text_version:'vf-voranfrage-s1-v1-entwurf-20261215'}, extra())})})   // 13.10.2026: ohne vfHerkunft (keine Klick-ID/Werbe-Einwilligung -> kein Ads-Upload aus dem Gesundheitsweg)
     .then(function(r){ if(!r.ok) throw new Error('status '+r.status); return r.json().catch(function(){return{};});}).then(function(){
       // Lead gesichert -> Schritt 2 (optionaler Gesundheitsbogen) freigeben
       cf.querySelector('.vf-step').style.opacity='.55';
