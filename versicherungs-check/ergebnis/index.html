@@ -132,7 +132,8 @@ header.vf-kopf{position:sticky;top:0;z-index:100}
         source:check.leadSource,ampel_status:check.score(window.vfOhneGesundheit(answers)).ampel,legal_scope:'34d',   // Art. 9: Ampel ohne Gesundheitsangaben; kein voranfrage-Flag (leitet sich aus Gesundheit ab)
 
         phone:f.tel.value.trim(),
-        extra:Object.assign({tel:f.tel.value.trim()}, window.vfExtra?window.vfExtra():{}, window.vfHerkunft?window.vfHerkunft():{})})})
+        // 15.12.2026 Art. 9: diese Seite sendet nie Gesundheit (vfOhneGesundheit) und hat keinen Haken -> false + eigene Kennung; Server behaelt die Ampel (ohne Gesundheit berechnet) und setzt keinen Hinweis. Kennung muss in ART9_TEXT_VERSIONEN (backend.py) stehen.
+        extra:Object.assign({tel:f.tel.value.trim(), art9_einwilligung:false, art9_text_version:'ergebnis-v1-20261215'}, window.vfExtra?window.vfExtra():{}, window.vfHerkunft?window.vfHerkunft():{})})})
     .then(function(x){ if(!x.ok) throw new Error('status '+x.status); return x.json().catch(function(){return {};}); }).then(function(j){
       msg.innerHTML='<div class="res-vor" style="margin:0"><strong>Danke! Ihre Anfrage ist bei uns eingegangen.</strong>'
         +'<p style="color:var(--txt2,#8888a0);margin:.3em 0 0">Danke! Ihre Anfrage ist bei uns angekommen.</p></div>';
