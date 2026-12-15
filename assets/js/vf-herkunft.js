@@ -122,6 +122,7 @@ document.addEventListener("click",function(x){try{
       var fs = document.querySelectorAll('form');
       for (var i = 0; i < fs.length; i++) {
         var f = fs[i];
+        if (/^\/versicherungs-check\/voranfrage(\/|$)/.test(location.pathname)) continue;   // Voranfrage sendet keine Werbe-Einwilligung (13.10.): kein wirkungsloser Haken
         if (!IDS[f.id] || f.querySelector('input[name="werbemessung_einwilligung"]')) continue;
         var btn = f.querySelector('[type=submit],button:not([type])');
         if (!btn || !btn.parentNode) continue;
