@@ -12,7 +12,7 @@
   <meta property="og:description" content="Lohnt sich der Tarifwechsel innerhalb Ihrer PKV? 4 Fragen, sofortiges Ergebnis. Gesundheitsangaben bleiben ohne Ihre Einwilligung auf Ihrem Gerät.">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Was ist ein PKV-Tarifwechsel nach § 204 VVG?","acceptedAnswer":{"@type":"Answer","text":"§ 204 VVG gibt jedem PKV-Versicherten das Recht, innerhalb seiner Versicherungsgesellschaft in einen anderen Tarif zu wechseln – ohne erneute Gesundheitsprüfung. Die aufgebauten Alterungsrückstellungen bleiben dabei vollständig erhalten. Das macht §204 besonders wertvoll für ältere oder vorerkrankte Versicherte, für die ein Gesellschaftswechsel nicht mehr möglich ist."}},{"@type":"Question","name":"Wie viel kann ich durch einen Tarifwechsel sparen?","acceptedAnswer":{"@type":"Answer","text":"Je nach Ausgangstarif sind spürbare Einsparungen möglich; ob ein Wechsel ohne Leistungseinbußen gelingt, zeigt erst der Tarifvergleich im Einzelfall. Besonders bei Verträgen aus den 90er und frühen 2000er Jahren mit veralteten Tarifstrukturen ist das Potenzial erheblich. Die tatsächliche Ersparnis hängt stark von Ihrer Gesellschaft, Ihrem aktuellen Tarif und Ihrem Alter ab."}},{"@type":"Question","name":"Kann die PKV einen Tarifwechsel nach §204 ablehnen?","acceptedAnswer":{"@type":"Answer","text":"Grundsätzlich nein. Das Recht auf Tarifwechsel ist gesetzlich verankert. Die Versicherung kann jedoch verlangen, dass der neue Tarif eine gleichartige oder geringere Leistung aufweist. In der Praxis bieten viele Gesellschaften auch modernere Tarife mit gleichem Leistungsniveau an – teilweise sogar kostengünstiger als der Altbestandstarif."}},{"@type":"Question","name":"Unterschied: Tarifwechsel vs. Gesellschaftswechsel?","acceptedAnswer":{"@type":"Answer","text":"Beim Tarifwechsel nach §204 bleiben Sie bei Ihrer Gesellschaft – kein Gesundheitstest, alle Rückstellungen erhalten. Beim Gesellschaftswechsel brauchen Sie eine neue Gesundheitsprüfung und verlieren die Rückstellungen. Für die meisten Versicherten ab 40 Jahren ist der Gesellschaftswechsel daher keine realistische Option."}},{"@type":"Question","name":"Welche Unterlagen brauche ich für den Tarifwechselantrag?","acceptedAnswer":{"@type":"Answer","text":"In der Regel: Ihre aktuelle Versicherungspolice, die Mitgliedsnummer und ein schriftlicher Wechselantrag an Ihre Gesellschaft. Viele Versicherer haben hierfür eigene Formulare. Ein freier Versicherungsmakler kann den Antrag für Sie aufsetzen und sicherstellen, dass keine Nachteile entstehen."}},{"@type":"Question","name":"Wie läuft der PKV-Check ab?","acceptedAnswer":{"@type":"Answer","text":"Der Check hat drei Schritte: Ihre aktuelle Situation (Alter, Monatsbeitrag, Jahre in der PKV), Ihr Tarif (zum Beispiel Beitragsanpassung und Beihilfeberechtigung) und das Ergebnis. Die Eingaben dienen der Einordnung Ihres Tarifs."}},{"@type":"Question","name":"Gilt der PKV-Check auch außerhalb von Köln?","acceptedAnswer":{"@type":"Answer","text":"Nein. Der Check läuft online und gilt bundesweit. Betreiber ist die iSurance Finanz- und Versicherungsvermittlungs UG mit Sitz in Köln."}}]}</script>
   <style>
-    /* ── PKV Check Styles ──────────────────────────────────────────────────────────────────────────── */
+    /* ── PKV Check Styles ─── */
     .pkv-hero { padding: 100px 24px 56px; text-align: center; }
     .pkv-hero h1 { font-size: clamp(1.9rem, 5vw, 2.9rem); font-weight: 800; margin-bottom: 18px; line-height: 1.1; }
     .pkv-hero h1 span { color: var(--primary, #f97316); }
@@ -24,7 +24,7 @@
     .pkv-pill.orange { background: rgba(249,115,22,.12); border: 1px solid rgba(249,115,22,.3); color: var(--primary,#f97316); }
     .pkv-pill.shield { background: rgba(99,102,241,.12); border: 1px solid rgba(99,102,241,.3); color: #818cf8; }
 
-    /* ── DSGVO Notice ─────────────────────────────────────────────────────────────────────────────── */
+    /* ── DSGVO Notice ─── */
     .dsgvo-notice {
       max-width: 700px; margin: 0 auto 12px;
       background: rgba(99,102,241,0.07);
@@ -36,7 +36,7 @@
     .dsgvo-notice p { font-size: 0.80rem; color: var(--txt2,#8888a0); line-height: 1.6; margin: 0; }
     .dsgvo-notice strong { color: #818cf8; }
 
-    /* ── Stepper ────────────────────────────────────────────────────────────────────────────────── */
+    /* ── Stepper ─── */
     .check-section { padding: 0 24px 80px; }
     .check-inner { max-width: 680px; margin: 0 auto; }
     .stepper { display: flex; gap: 0; margin-bottom: 36px; justify-content: center; }
@@ -49,7 +49,7 @@
     .step-line { width: 48px; height: 2px; background: rgba(255,255,255,0.08); margin: 0 4px; }
     .step-line.done { background: rgba(34,197,94,.4); }
 
-    /* ── Step card ────────────────────────────────────────────────────────────────────────────────────── */
+    /* ── Step card ─── */
     .step-card { display: none; }
     .step-card.active { display: block; }
     .step-card-inner {
@@ -102,7 +102,7 @@
       border-radius: 10px; padding: 12px 28px; cursor: pointer; font-size: 0.95rem; font-weight: 700; }
     .btn-next:disabled { opacity: .4; cursor: not-allowed; }
 
-    /* ── Result ──────────────────────────────────────────────────────────────────────────────────── */
+    /* ── Result ─── */
     .result-card {
       border-radius: 20px; padding: 36px 40px; margin-top: 0;
     }
@@ -212,7 +212,7 @@ header.vf-kopf{position:sticky;top:0;z-index:100}
 </header>
 <main id="main">
 
-<!-- deploy:2026-05-18b --><!-- deploy:2026-05-18b --><!-- ── HERO ─────────────────────────────────────────────────────────────────────────────────────── -->
+<!-- deploy:2026-05-18b --><!-- deploy:2026-05-18b --><!-- ── HERO ─── -->
 <section class="pkv-hero">
   <div class="section-label">§ 204 VVG</div>
   <h1>PKV <span>Tarifwechsel</span>-Check</h1>
@@ -224,7 +224,7 @@ header.vf-kopf{position:sticky;top:0;z-index:100}
   </div>
 </section>
 
-<!-- ── DSGVO NOTICE ───────────────────────────────────────────────────────────────────────────────────── -->
+<!-- ── DSGVO NOTICE ─── -->
 <div class="check-section" style="padding-bottom:0">
   <div class="check-inner">
     <div class="dsgvo-notice">
@@ -234,7 +234,7 @@ header.vf-kopf{position:sticky;top:0;z-index:100}
   </div>
 </div>
 
-<!-- ── CHECK ────────────────────────────────────────────────────────────────────────────────────────── -->
+<!-- ── CHECK ─── -->
 <section class="check-section">
   <div class="check-inner">
 
@@ -249,7 +249,7 @@ header.vf-kopf{position:sticky;top:0;z-index:100}
       <div class="step-dot"><div class="dot" id="dot-4">Ergebnis</div></div>
     </div>
 
-    <!-- ── STEP 1: Grunddaten ───────────────────────────────────────────────────────────────────── -->
+    <!-- ── STEP 1: Grunddaten ─── -->
     <div class="step-card active" id="step-1">
       <div class="step-card-inner">
         <div class="step-label">Schritt 1 von 3</div>
@@ -276,7 +276,7 @@ header.vf-kopf{position:sticky;top:0;z-index:100}
       </div>
     </div>
 
-    <!-- ── STEP 2: Tarif & Situation ───────────────────────────────────────────────────────────── -->
+    <!-- ── STEP 2: Tarif & Situation ─── -->
     <div class="step-card" id="step-2">
       <div class="step-card-inner">
         <div class="step-label">Schritt 2 von 3</div>
@@ -323,7 +323,7 @@ header.vf-kopf{position:sticky;top:0;z-index:100}
       </div>
     </div>
 
-    <!-- ── STEP 3: Gesundheitssituation (client-only) ───────────────────────────────────────────── -->
+    <!-- ── STEP 3: Gesundheitssituation (client-only) ─── -->
     <div class="step-card" id="step-3">
       <div class="step-card-inner">
         <div class="step-label">Schritt 3 von 3</div>
@@ -372,7 +372,7 @@ header.vf-kopf{position:sticky;top:0;z-index:100}
       </div>
     </div>
 
-    <!-- ── RESULT ────────────────────────────────────────────────────────────────────────────────────── -->
+    <!-- ── RESULT ─── -->
     <div class="step-card" id="step-result">
       <div id="result-box"></div>
 
@@ -389,7 +389,7 @@ header.vf-kopf{position:sticky;top:0;z-index:100}
 <!-- /cta:strip -->
 
 
-<!-- ── FAQ ──────────────────────────────────────────────────────────────────────────────────────────── -->
+<!-- ── FAQ ─── -->
 <section class="pkv-faq">
   <div class="check-inner" style="max-width:700px">
     <div class="section-label">Häufige Fragen</div>
@@ -437,7 +437,7 @@ header.vf-kopf{position:sticky;top:0;z-index:100}
 <!-- /cta:strip -->
 
 
-<!-- ── CTA ──────────────────────────────────────────────────────────────────────────────────────────── -->
+<!-- ── CTA ─── -->
 <section style="padding:60px 24px 80px;text-align:center;border-top:1px solid rgba(255,255,255,0.07)">
   <div style="max-width:520px;margin:0 auto">
     <div class="section-label">Weitere Tools</div>
@@ -483,10 +483,10 @@ header.vf-kopf{position:sticky;top:0;z-index:100}
 <script src="/assets/js/plausi-messung.js?v=1.1.0"></script>
 <script src="/assets/js/vf-ki-quelle.js?v=20261008"></script>
 <script>
-// ── State ─────────────────────────────────────────────────────────────────────────────────────
+// ── State ───
 var S = { bap: null, bei: null, grund: null, voe: null, kh: null, med: null };
 
-// ── Navigation ───────────────────────────────────────────────────────────────────────────────────
+// ── Navigation ───
 function goStep(n) {
   [1,2,3,'result'].forEach(function(i){
     document.getElementById('step-'+(i==='result'?'result':i)).classList.remove('active');
@@ -504,7 +504,7 @@ function updateDot(i, current) {
   else if(i === current){ dot.classList.add('active'); }
 }
 
-// ── Option selection ───────────────────────────────────────────────────────────────────────────────
+// ── Option selection ───
 function sel2(key, val) {
   S[key] = val;
   // update button styles
@@ -530,7 +530,7 @@ function sel3(key, val) {
   if(S.voe && S.kh && S.med) document.getElementById('btn3-next').disabled = false;
 }
 
-// ── Scoring ──────────────────────────────────────────────────────────────────────────────────────────
+// ── Scoring ───
 function showResult() {
   var alter    = +document.getElementById('sl-alter').value;
   var beitrag  = +document.getElementById('sl-beitrag').value;
@@ -629,7 +629,7 @@ function showResult() {
   document.getElementById('line-3').classList.add('done');
 }
 
-// ── Lead submit ─────────────────────────────────────────────────────────────────────────────────────
+// ── Lead submit ───
 function submitLead(e) {
   e.preventDefault();
   var consent = document.getElementById('f-consent');
@@ -675,7 +675,7 @@ function submitLead(e) {
   });
 }
 
-// ── FAQ ─────────────────────────────────────────────────────────────────────────────────────────────────────────────
+// ── FAQ ───
 function toggleFaq(el) {
   var item = el.parentElement;
   var was = item.classList.contains('open');
@@ -709,6 +709,6 @@ function toggleFaq(el) {
 <script defer src="/assets/js/vf-messung.js?v=20261130"></script>
 <!--/email_off-->
 <script defer src="/assets/pe-seal.js?v=20261106c" data-farbe="#f97316" data-text="#1a0f05"></script>
-<!-- cta:js --><script defer src="/assets/js/cta-leiste.js?v=20261128c" data-anfrage="/check-anfrage/" data-cta-ort="x"></script>
+<!-- cta:js --><script defer src="/assets/js/cta-leiste.js?v=20261118" data-anfrage="/check-anfrage/"></script><!-- /cta:js -->
 </body>
 </html>
