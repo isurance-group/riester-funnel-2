@@ -129,7 +129,8 @@ header.vf-kopf{position:sticky;top:0;z-index:100}
     btn.disabled=true; btn.querySelector('span').textContent='Wird gesendet …';
     fetch('https://api.versicherungs-fuchs.online/api/lead',{method:'POST',headers:{'Content-Type':'application/json'},
       body:JSON.stringify({name:name,email:email,answers:window.vfOhneGesundheit(answers),   // Art. 9: ohne Gesundheitsangaben
-        source:check.leadSource,ampel_status:r.ampel,legal_scope:'34d',voranfrage:!!r.voranfrage,
+        source:check.leadSource,ampel_status:check.score(window.vfOhneGesundheit(answers)).ampel,legal_scope:'34d',   // Art. 9: Ampel ohne Gesundheitsangaben; kein voranfrage-Flag (leitet sich aus Gesundheit ab)
+
         phone:f.tel.value.trim(),
         extra:Object.assign({tel:f.tel.value.trim()}, window.vfExtra?window.vfExtra():{}, window.vfHerkunft?window.vfHerkunft():{})})})
     .then(function(x){ if(!x.ok) throw new Error('status '+x.status); return x.json().catch(function(){return {};}); }).then(function(j){
