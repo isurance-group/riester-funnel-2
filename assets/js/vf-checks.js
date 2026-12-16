@@ -736,7 +736,7 @@ function scorePKV(a){
     if(a.einkommen==='ue95')
       zugang={t:'Ihr Einkommen liegt deutlich über der Versicherungspflichtgrenze. Der Zugang zur PKV steht Ihnen offen – auch wenn die Grenze in den nächsten Jahren weiter angehoben wird, bleiben Sie darüber. Die eigentliche Frage ist damit nicht <em>ob</em>, sondern <em>ob es für Sie sinnvoll ist</em>.', ampel:'gruen'};
     else if(a.einkommen==='85_95')
-      zugang={t:'Ihr Einkommen liegt sicher über der Versicherungspflichtgrenze – ein Wechsel in die PKV ist möglich. Zu bedenken: Die Grenze steigt jährlich. Bei einem späteren Gehaltsknick (Teilzeit, Elternzeit, Jobwechsel) kann die Versicherungspflicht zurückkehren.', ampel:'gruen'};
+      zugang={t:'Ihr Einkommen liegt über der Versicherungspflichtgrenze (2026: 77.400 €, ab 2027: 84.150 €), am unteren Ende dieses Bereichs nur knapp – ein Wechsel in die PKV ist möglich. Zu bedenken: Die Grenze steigt jährlich. Bei einem späteren Gehaltsknick (Teilzeit, Elternzeit, Jobwechsel) kann die Versicherungspflicht zurückkehren.', ampel:'gruen'};
     else if(a.einkommen==='75_85')
       zugang={t:'Sie liegen im <strong>Grenzbereich</strong>. Hier entscheidet die exakte Jahressumme – inklusive Sonderzahlungen wie Weihnachts- und Urlaubsgeld. Weil die Grenze jedes Jahr angehoben wird, sollte zusätzlich Puffer da sein: Wer nur knapp darüber liegt, fällt im Folgejahr leicht wieder in die Versicherungspflicht. Diese Zahl schauen wir uns gemeinsam genau an, bevor irgendetwas entschieden wird.', ampel:'gelb'};
     else if(a.einkommen==='schwankend')
