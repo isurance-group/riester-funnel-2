@@ -25,3 +25,11 @@ html.cta-leiste-an body { padding-bottom: 72px; }
   .hero h1 { margin-bottom: 14px; }
   .hero p { margin-bottom: 20px; }
 }
+
+/* 23.12.2026 (w-qa2): Knoepfe mit dunkler Schrift ohne Hintergrund waren unsichtbar (Kontrast 1,0). :where = keine Spezifitaet */
+:where(a.btn-primary, a.nav-cta) { background-color: var(--primary, #f97316); }
+a:where(.btn-primary) { display: inline-block; padding: 12px 20px; border-radius: 10px; }
+/* Ratgeber-Artikel liefen bei 320/390 px seitlich ueber */
+#article-main { min-width: 0; max-width: 100%; box-sizing: border-box; }
+#article-main .article-title { overflow-wrap: anywhere; hyphens: auto; }
+#article-main table { display: block; max-width: 100%; overflow-x: auto; }
