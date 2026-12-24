@@ -53,7 +53,7 @@ ARTIKEL = [
         "body": (
             "<p>Die Frage stellt sich nur, wenn Sie die Wahl haben: als Selbstständige, Beamte oder Angestellte über der Versicherungspflichtgrenze. Dann zählen Familie, Einkommensentwicklung und Ihr Wunsch nach Planbarkeit im Alter mehr als der Beitrag heute.</p>"
             "<h2>Wer überhaupt wechseln kann</h2>"
-            "<p>Angestellte können nur wechseln, wenn ihr regelmäßiges Jahresentgelt über der Versicherungspflichtgrenze liegt. Sie beträgt 77.400 € im Jahr (6.450 € im Monat, Stand 2026) und wird jährlich angepasst. Selbstständige und Beamte haben grundsätzlich die Wahl. Die Einzelheiten stehen im Artikel <a href=\"/news/pkv-zugang/\">Wann der Wechsel in die PKV überhaupt möglich ist</a>.</p>"
+            "<p>Angestellte können nur wechseln, wenn ihr regelmäßiges Jahresentgelt über der Versicherungspflichtgrenze liegt. Sie beträgt 2026 77.400 € im Jahr (6.450 € im Monat), ab dem 1. Januar 2027 sind es 84.150 €. Für Versicherte, die am 31. Dezember 2026 wegen ihres Einkommens versicherungsfrei und privat krankenversichert sind, gelten 80.550 €. Selbstständige und Beamte haben grundsätzlich die Wahl. Die Einzelheiten stehen im Artikel <a href=\"/news/pkv-zugang/\">Wann der Wechsel in die PKV überhaupt möglich ist</a>.</p>"
             "<h2>Fünf Punkte, die die Entscheidung tragen</h2>"
             "<ol>"
             "<li><strong>Familie:</strong> In der GKV sind Ehepartner ohne eigenes Einkommen und Kinder unter bestimmten Voraussetzungen beitragsfrei mitversichert. In der PKV zahlt jede Person einen eigenen Beitrag.</li>"
@@ -66,7 +66,7 @@ ARTIKEL = [
             "<h2>Was die Checks leisten</h2>"
             "<p>Der <a href=\"/pkv-check/\">PKV-Check</a> ordnet ein, ob die PKV für Ihre Lage infrage kommt und worauf Sie achten sollten. Der <a href=\"/pkv-eignung-check/\">Eignungs-Check</a> zeigt, ob Sie die Voraussetzungen erfüllen. Beide kommen ohne Tarifempfehlung aus.</p>"
             + faq([
-                ("Ab wann kann ich als Angestellter in die PKV?", "Wenn Ihr regelmäßiges Jahresentgelt über der Versicherungspflichtgrenze liegt: 77.400 € im Jahr (Stand 2026)."),
+                ("Ab wann kann ich als Angestellter in die PKV?", "Wenn Ihr regelmäßiges Jahresentgelt über der Versicherungspflichtgrenze liegt: 2026 sind das 77.400 € im Jahr, ab dem 1. Januar 2027 84.150 €."),
                 ("Sind Kinder in der PKV mitversichert?", "Nicht beitragsfrei. Für jedes Kind fällt ein eigener Beitrag an."),
                 ("Kann ich aus der PKV zurück in die GKV?", "Nur unter engen Voraussetzungen, ab 55 sehr eingeschränkt."),
                 ("Was bedeutet Beitragsentwicklung in der PKV?", "Beiträge können mit steigenden Gesundheitskosten und im Alter steigen. Planen Sie Spielraum ein."),
